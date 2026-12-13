@@ -1,0 +1,331 @@
+/* Custom properties */
+:root {
+    --accent-color: #800000;
+    --light-menu: white;
+    --mid-menu: antiquewhite;
+    --dark-menu: black;
+}
+
+/* Reset selector */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Default styles (Mobile-first) */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: calc(90% + .2vw);
+    line-height: 1.5;
+    width: 80%;
+    max-width: 1024px;
+    margin: auto;
+    border: 2px solid var(--accent-color);
+}
+
+a:hover, a:focus {
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+h1, h2, h3, p, ul {
+    padding-top: .25em;
+    padding-bottom: .25em;
+}
+
+ul {
+    margin-left: 2em;
+}
+
+h1 {
+    font-size: 150%;
+}
+
+h2 {
+    font-size: 130%;
+    color: var(--accent-color);
+}
+
+h3 {
+    font-size: 105%;
+}
+
+blockquote {
+    font-style: italic;
+    padding: 0 2em;
+}
+
+/* Header styles (Mobile-first: centered, logo hidden) */
+header {
+    display: flow-root;
+    line-height: 1.2;
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color);
+    background-image: linear-gradient(30deg, #f6bb73 0%, white 30%, white 65%, #f6bb73 100%);
+    & h2 {
+        font-size: 170%;
+        padding-bottom: 0;
+    }
+    & h3 {
+        font-size: 130%;
+        font-style: italic;
+        padding-bottom: 1em;
+    }
+    & img {
+        display: none;
+    }
+}
+
+/* Navigation menu styles (Mobile-first: hamburger button + vertical dropdown) */
+.navbar {
+    position: relative;
+    clear: left;
+    background-color: var(--accent-color);
+    & a {
+        display: block;
+        padding: 1em;
+        text-decoration: none;
+        color: var(--light-menu);
+        margin: 0 2px 2px 0;
+        &:hover, &:focus, &.current {
+            background-color: var(--mid-menu);
+            color: var(--dark-menu);
+            font-style: normal;
+        }
+    }
+    & ul {
+        margin: 0;
+        padding: 0;
+        list-style-type: none;
+    }
+}
+
+#checkbox-toggle {
+    display: none;
+}
+
+.menu-btn {
+    display: block;
+    color: var(--light-menu);
+    padding: .75em 1em;
+    cursor: pointer;
+    font-size: 120%;
+}
+
+.menu-btn::after {
+    content: "\2630";
+}
+
+.menu {
+    position: absolute;
+    left: 0;
+    background-color: var(--accent-color);
+    width: 40%;
+    min-width: 150px;
+    display: none;
+    z-index: 10;
+}
+
+#checkbox-toggle:checked ~ .menu {
+    display: block;
+}
+
+#checkbox-toggle:checked ~ .menu-btn::after {
+    content: "\2716";
+}
+
+.menu li:has(.submenu) {
+    position: relative;
+    & small::after {
+        content: "\25B6";
+        margin-left: .25em;
+    }
+    &:hover > .submenu,
+    &:focus-within > .submenu {
+        display: block;
+    }
+}
+
+.submenu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    background-color: var(--accent-color);
+    color: var(--light-menu);
+    display: none;
+    z-index: 20;
+    & > li a {
+        margin: 2px;
+    }
+}
+
+/* Main layout (Mobile-first: single column, section on top) */
+main {
+    clear: left;
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 0 1em 1em;
+}
+
+aside {
+    padding-right: 1em;
+    & h2 {
+        padding-top: .5em;
+    }
+    & img {
+        width: 50%;
+        min-width: 40px;
+        max-width: 75px;
+        height: auto;
+        border: 4px double var(--accent-color);
+        border-radius: 10px;
+    }
+}
+
+section {
+    padding-left: .5em;
+    border-bottom: 2px solid var(--accent-color);
+    & h2 {
+        padding-top: .5em;
+    }
+    & ul {
+        list-style-type: circle;
+    }
+    & img {
+        float: right;
+        margin: .25em 0 .5em 1em;
+        width: 40%;
+        min-width: 100px;
+        max-width: 250px;
+        height: auto;
+        border: 1px solid var(--accent-color);
+    }
+}
+
+/* Featured speaker article */
+.featured {
+    display: flow-root;
+    border-top: 2px solid var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding: .5em 0;
+    margin: .5em 0;
+}
+
+/* Speaker detail page */
+.speaker {
+    & h1 {
+        color: var(--accent-color);
+    }
+    & h2 {
+        color: black;
+    }
+    & p {
+        padding-top: .5em;
+        padding-bottom: .5em;
+    }
+}
+
+/* Footer styles */
+footer {
+    background-color: var(--accent-color);
+    & p {
+        text-align: center;
+        color: white;
+        padding: 1em 0;
+    }
+}
+
+/* Class selector */
+.large {
+    font-size: 125%;
+}
+
+/* =====================================================
+   Media Queries (Mobile-first: smallest to largest)
+   ===================================================== */
+
+/* 1. Header breakpoint: show scalable logo & left-align */
+@media only screen and (min-width: 600px) {
+    header {
+        text-align: left;
+        & img {
+            display: block;
+            float: left;
+            margin: .75em 1em;
+            width: 12%;
+            min-width: 40px;
+            max-width: 80px;
+            height: auto;
+        }
+    }
+}
+
+/* 2. Navigation menu breakpoint: horizontal bar & drop-down submenus */
+@media only screen and (min-width: 768px) {
+    .menu-btn {
+        display: none;
+    }
+
+    .navbar {
+        & a {
+            margin: 0 1px 2px;
+        }
+    }
+
+    .menu {
+        position: relative;
+        display: flex;
+        width: 100%;
+        & > li {
+            flex-basis: 20%;
+            text-align: center;
+        }
+    }
+
+    /* Ensures menu stays horizontal if widened while mobile toggle is checked */
+    #checkbox-toggle:checked ~ .menu {
+        display: flex;
+    }
+
+    .menu > li:first-child a {
+        margin-left: 0;
+    }
+
+    .menu > li:last-child a {
+        margin-right: 0;
+    }
+
+    .menu li:has(.submenu) {
+        & small::after {
+            content: "\25BC";
+        }
+    }
+
+    .submenu {
+        top: auto;
+        left: 0;
+        right: 0;
+        width: auto;
+        & > li a {
+            margin: 0 2px 2px;
+        }
+    }
+}
+
+/* 3. Column layout breakpoint: 2-column flexbox layout */
+@media only screen and (min-width: 922px) {
+    main {
+        flex-direction: row;
+    }
+
+    aside {
+        flex-basis: 25%;
+    }
+
+    section {
+        flex-basis: 75%;
+        border-bottom: none;
+    }
+}
